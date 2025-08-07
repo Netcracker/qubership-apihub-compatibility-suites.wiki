@@ -52,7 +52,7 @@
 
 ## Human-readable description format:
 
-[<**Action**>] <**extension-path**> <**preposition**> <**remaining-path**> \*\*
+[<**Action**>] <**extension-path**> <**preposition**> <**remaining-path**> 
 
 | №   | Property                                                 | ID                        | Description                     | Human-readable description                                                             | Example                                                                                    |
 | --- | -------------------------------------------------------- | ------------------------- | ------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
