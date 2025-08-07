@@ -1,3 +1,59 @@
+# Compatibility suite
+
+| №   | OAS Object                    | Extension Classification | Обоснование                                    |
+| --- | ----------------------------- | ------------------------ | ---------------------------------------------- |
+| 1   | Info Object                   | annotation               | Purely documentation information about the API |
+| 2   | Contact Object                | annotation               | Contact information - documentation            |
+| 3   | License Object                | annotation               | License Information - documentation            |
+| 4   | Server Object                 | unclassified             | May affect the connection to the server.       |
+| 5   | Server Variable Object        | unclassified             | Affects the formation of server URLs           |
+| 6   | External Documentation Object | annotation               | Links to external documentation                |
+| 7   | Tag Object                    | annotation               | Metadata for grouping operations               |
+| 8   | OpenAPI Object (root)         | unclassified             | Global metadata specifications                 |
+| 9   | Paths Object                  | unclassified             | May affect the routing                         |
+| 10  | Path Item Object              | unclassified             | May affect the processing of operations.       |
+| 11  | Operation Object              | unclassified             | May affect the logic of operations.            |
+| 12  | Parameter Object              | unclassified             | May affect the validation of parameters.       |
+| 13  | Request Body Object           | unclassified             | May affect the processing of requests.         |
+| 14  | Media Type Object             | unclassified             | May affect serialization/deserialization       |
+| 15  | Encoding Object               | unclassified             | Affects data encoding                          |
+| 16  | Responses Object              | unclassified             | May affect the processing of responses.        |
+| 17  | Response Object               | unclassified             | May influence the formation of responses.      |
+| 18  | Header Object                 | unclassified             | May affect the processing of headers.          |
+| 19  | Example Object                | annotation               | Examples for documentation                     |
+| 20  | Link Object                   | unclassified             | Affects navigation between operations          |
+| 21  | Callback Object               | unclassified             | Affects the callback functionality             |
+| 22  | Schema Object                 | unclassified             | May affect data validation.                    |
+| 23  | XML Object                    | unclassified             | Affects XML serialization                      |
+| 24  | Security Scheme Object        | unclassified             | Affects authentication                         |
+| 25  | OAuth Flow Object             | unclassified             | Affects the OAuth process                      |
+| 26  | Components Object             | unclassified             | Container for reusable components              |
+
+# Human-readable-description
+
+## Variables for Extensions
+
+### General Variables:
+
+<**Action**>:
+
+- Added
+- Changed
+- Deleted
+
+### <**preposition**>:
+
+- "to" if action = add
+- "for" if action = change
+- "from" if action = delete
+
+<**extension-path**> - **extension** '**<**extension-name**>**' where extension-name is the name of the OAS extension (e.g., x-logo, x-cache-ttl, x-internal-use)
+<**remaining-path**> - full path to the location where extension is used.
+
+## Human-readable description format:
+
+[<**Action**>] <**extension-path**> <**preposition**> <**remaining-path**> \*\*
+
 | №   | Property                                                 | ID                        | Description                     | Human-readable description                                                             | Example                                                                                    |
 | --- | -------------------------------------------------------- | ------------------------- | ------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | 1   | info.[<custom prop>]                                     | info-extension            | Add/change/remove OAS extension | [Action] extension 'extension-name' preposition info                                   | [Deleted] extension 'x-logo' from info                                                     |
