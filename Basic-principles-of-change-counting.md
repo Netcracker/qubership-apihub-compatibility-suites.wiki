@@ -456,7 +456,7 @@ components:
 ```
 </details>
 
-See more examples with number of changes in declarative approach in [Number of declarative changes](https://bass.netcracker.com/display/APIM/Number+of+declarative+changes).
+See more examples with number of changes in declarative approach in Number of declarative changes
 
 >  
 > Count Effective vs Declarative API Changes:
