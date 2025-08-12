@@ -1,8 +1,5 @@
 <details>
 <summary>OpenAPI 3.0</summary>
-  - [Basic principles of change counting](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Basic-principles-of-change-counting) 
-<details>
-<summary>GraphQL</summary>
 
-   - []()
+  - [Basic principles of change counting](https://bass.netcracker.com/display/APIM/Basic+principles+of+change+counting)
 </details>
