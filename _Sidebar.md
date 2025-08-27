@@ -4,4 +4,5 @@
   - [Basic principles of change counting](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Basic-principles-of-change-counting)
   - [General Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/General-Operation-Parameters)
   - [Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Operation-Parameters)
+  - [Parameters. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Parameters.-Schema)
 </details>
