@@ -12,4 +12,5 @@
   - [Response](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Response)
   - [ResponseBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Schema)
   - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Examples)
+  - [ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
 </details>
