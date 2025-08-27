@@ -8,4 +8,5 @@
   - [Parameters. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Parameters.-Examples)
   - [Request](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Request)
   - [RequestBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/RequestBody.-Schema)
+  - [RequestBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/RequestBody.-Examples)
 </details>
