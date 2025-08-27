@@ -11,4 +11,5 @@
   - [RequestBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/RequestBody.-Examples)
   - [Response](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Response)
   - [ResponseBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Schema)
+  - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Examples)
 </details>
