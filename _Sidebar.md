@@ -9,4 +9,5 @@
   - [Request](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Request)
   - [RequestBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/RequestBody.-Schema)
   - [RequestBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/RequestBody.-Examples)
+  - [Response](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Response)
 </details>
