@@ -1,8 +1,9 @@
 <style>
 .markdown-body {
-  max-width: 100% !important;
+  max-width: 1400px !important;
 }
 </style>
+
 
 
 |     | Path                                   | Change id                                                   | Comment                                                                                                                                                                                     | Example                                                                                                                                                                                                                                                                                                                                                                                                                                         | ER                                                                                                               | Approved                           | Link                                                        |
