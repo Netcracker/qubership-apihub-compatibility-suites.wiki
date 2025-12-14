@@ -1,4 +1,3 @@
-# GraphQL Directives
 
 | # | Change id | Example | ER | Storybook |
 |---|-----------|---------|----|-----------|
