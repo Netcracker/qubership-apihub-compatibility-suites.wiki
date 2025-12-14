@@ -13,4 +13,7 @@
   - [ResponseBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Schema)
   - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Examples)
   - [ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
+
+<summary>GraphQL</summary>
+
 </details>
