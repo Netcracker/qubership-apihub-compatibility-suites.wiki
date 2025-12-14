@@ -14,6 +14,9 @@
   - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Examples)
   - [ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
 
+</details>
+
+<details>
 <summary>GraphQL</summary>
   - [Root Type General](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Root-Type-General)
   - [Scalar Type Argument of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Scalar-Type-Argument-of-Root-Type)
@@ -24,4 +27,5 @@
   - [Union Output Type of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Union-Output-Type-of-Root-Type)
   - [Directives](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Directives)
   - [Interface Output Type of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Interface-Output-Type-of-Root-Type)
+
 </details>
