@@ -15,5 +15,6 @@
   - [ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
 
 <summary>GraphQL</summary>
-
+  - []()
+  - []()
 </details>
