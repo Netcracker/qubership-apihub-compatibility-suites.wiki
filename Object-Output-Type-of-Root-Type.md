@@ -1,4 +1,3 @@
-# GraphQL Object Output Type of Root Type
 
 | # | Change id | Example | ER | Storybook |
 |---|-----------|---------|----|-----------|
