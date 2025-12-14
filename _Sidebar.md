@@ -15,6 +15,13 @@
   - [ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
 
 <summary>GraphQL</summary>
-  - []()
-  - []()
+  - [Root Type General](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Root-Type-General)
+  - [Scalar Type Argument of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Scalar-Type-Argument-of-Root-Type)
+  - [Input Type Argument of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Input-Type-Argument-of-Root-Type)
+  - [Scalar Output Type of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Scalar-Output-Type-of-Root-Type)
+  - [Object Output Type of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Object-Output-Type-of-Root-Type)
+  - [Object Output Type of Root Type that Implements Interface](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Object-Output-Type-of-Root-Type-that-Implements-Interface)
+  - [Union Output Type of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Union-Output-Type-of-Root-Type)
+  - [Directives](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Directives)
+  - [Interface Output Type of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Interface-Output-Type-of-Root-Type)
 </details>
