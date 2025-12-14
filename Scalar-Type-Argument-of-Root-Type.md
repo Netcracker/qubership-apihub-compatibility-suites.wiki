@@ -1,4 +1,3 @@
-# GraphQL Scalar Type Argument of Root Type
 
 | # | Change id | Example | ER | Storybook |
 |---|-----------|---------|----|-----------|
