@@ -18,6 +18,7 @@
 
 <details>
 <summary>GraphQL</summary>
+
   - [Root Type General](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Root-Type-General)
   - [Scalar Type Argument of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Scalar-Type-Argument-of-Root-Type)
   - [Input Type Argument of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Input-Type-Argument-of-Root-Type)
