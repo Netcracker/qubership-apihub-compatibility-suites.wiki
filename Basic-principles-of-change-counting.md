@@ -1,5 +1,5 @@
 # Compare operations, not specifications
-APIHUB Portal provides the ability to compare two package versions. During comparison, Portal compares not OpeanAPI specifications from these versions, but separate operation document from these specifications. In APIHUB, one operation document is a self-contained specification containing information only about the current operation and obtained from the source specification as follows:
+APIHUB Portal provides the ability to compare two package versions. During comparison, Portal compares not OpenAPI specifications from these versions, but separate operation document from these specifications. In APIHUB, one operation document is a self-contained specification containing information only about the current operation and obtained from the source specification as follows:
 
 * openapi field value is propagated from source specification
 * servers object is propagated from source specification
