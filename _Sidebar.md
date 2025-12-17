@@ -1,4 +1,10 @@
 <details>
+<summary>JSON Schema</summary>
+
+  - [Schema Changes](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Schema-Changes)
+</details>
+
+<details>
 <summary>OpenAPI 3.0</summary>
 
   - [Basic principles of change counting](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Basic-principles-of-change-counting)
@@ -13,6 +19,24 @@
   - [ResponseBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Schema)
   - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Examples)
   - [ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
+
+</details>
+
+<details>
+<summary>New OpenAPI 3.0</summary>
+
+  - [Basic principles of change counting](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Basic-principles-of-change-counting)
+  - [General Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/General-Operation-Parameters)
+  - [Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Operation-Parameters)
+  - [New Parameters. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/New-Parameters.-Schema)
+  - [Parameters. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Parameters.-Examples)
+  - [Request](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Request)
+  - [New RequestBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/New-RequestBody.-Schema)
+  - [RequestBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/RequestBody.-Examples)
+  - [Response](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Response)
+  - [New ResponseBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/New-ResponseBody.-Schema)
+  - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Examples)
+  - [New ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
 
 </details>
 
