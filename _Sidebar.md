@@ -36,7 +36,7 @@
   - [Response](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Response)
   - [New ResponseBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/New-ResponseBody.-Schema)
   - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseBody.-Examples)
-  - [New ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/ResponseHeaders.-Schema)
+  - [New ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/New-ResponseHeaders.-Schema)
 
 </details>
 
