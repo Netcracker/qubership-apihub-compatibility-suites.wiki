@@ -1,5 +1,5 @@
 <details>
-<summary>JSON Schema</summary>
+<summary>Schemas</summary>
 
   - [Schema Changes](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Schema-Changes)
 </details>
