@@ -163,13 +163,27 @@ def convert_all_md_files():
                 print(f"    [WARNING] No table data found in {md_file.name}")
                 continue
             
+            # First row is the header
+            header = rows[0]
+            data_rows = rows[1:]
+            
+            # Create auxiliary line with original headers (comma-separated in a single cell)
+            # This serves as a snapshot of the original column structure
+            original_headers = ",".join(header)
+            auxiliary_row = [original_headers]
+            
             # Generate output filename (same name, .csv extension)
             csv_file = md_file.with_suffix('.csv')
             
             # Write to CSV file
             with open(csv_file, 'w', encoding='utf-8', newline='') as f:
                 writer = csv.writer(f)
-                writer.writerows(rows)
+                # Write auxiliary row (first line with original headers)
+                writer.writerow(auxiliary_row)
+                # Write header row (second line)
+                writer.writerow(header)
+                # Write data rows
+                writer.writerows(data_rows)
             
             print(f"    [OK] Converted table to {csv_file.name} ({len(rows)} rows)")
             

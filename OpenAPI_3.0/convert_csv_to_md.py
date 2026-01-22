@@ -7,6 +7,7 @@ and the table will be inserted at the placeholder location.
 """
 
 import csv
+import io
 from pathlib import Path
 
 # Placeholder that was used in templates
@@ -16,6 +17,13 @@ TABLE_PLACEHOLDER = "{{TABLE_PLACEHOLDER}}"
 def csv_to_markdown_table(csv_file_path):
     """
     Convert a CSV file to a Markdown table format.
+    
+    The CSV file should have:
+    - First row: auxiliary row with original headers (comma-separated in a single cell)
+    - Second row: current header row
+    - Remaining rows: data rows
+    
+    Only columns present in the first row (original headers) will be included in the table.
     
     Args:
         csv_file_path: Path to the CSV file
@@ -30,26 +38,63 @@ def csv_to_markdown_table(csv_file_path):
         reader = csv.reader(csvfile)
         
         rows = list(reader)
-        if not rows:
+        if not rows or len(rows) < 2:
             return ""
         
-        # First row is the header
-        header = rows[0]
+        # First row contains the original headers (comma-separated in a single cell)
+        # The CSV reader reads it as a single cell, so we need to parse it
+        if len(rows[0]) == 1:
+            # Single cell with comma-separated headers
+            original_headers_str = rows[0][0]
+            # Split by comma, preserving empty strings (for empty columns)
+            # Use csv.reader on the string to handle proper CSV parsing
+            header_reader = csv.reader(io.StringIO(original_headers_str))
+            original_headers = list(next(header_reader))
+            original_headers = [h.strip() for h in original_headers]
+        else:
+            # Already split (shouldn't happen, but handle it)
+            original_headers = [h.strip() for h in rows[0]]
+        
+        # Second row is the current header
+        current_header = rows[1]
+        
+        # Determine which columns to use based on original headers
+        # Map original header names to their positions in the current header
+        column_indices = []
+        used_indices = set()  # Track used indices to handle duplicate headers
+        
+        for orig_header in original_headers:
+            # Find the index in current_header, avoiding duplicates
+            found = False
+            for idx, curr_header in enumerate(current_header):
+                if curr_header.strip() == orig_header and idx not in used_indices:
+                    column_indices.append(idx)
+                    used_indices.add(idx)
+                    found = True
+                    break
+            if not found:
+                # Original header not found in current header, skip it
+                pass
+        
+        # If no original headers found or mapping failed, use all columns from current header
+        if not column_indices:
+            column_indices = list(range(len(current_header)))
+            original_headers = current_header
+        
+        # Extract only the columns that match original headers
+        header_to_use = [current_header[i] if i < len(current_header) else "" for i in column_indices]
         
         # Create header row
-        markdown_lines.append("| " + " | ".join(header) + " |")
+        markdown_lines.append("| " + " | ".join(header_to_use) + " |")
         
         # Create separator row (with proper spacing)
-        markdown_lines.append("| " + " | ".join(["----" for _ in header]) + " |")
+        markdown_lines.append("| " + " | ".join(["----" for _ in header_to_use]) + " |")
         
         # Create data rows
-        for row in rows[1:]:
-            # Ensure row has the same number of columns as header (pad with empty strings if needed)
-            while len(row) < len(header):
-                row.append("")
-            # Truncate if row has more columns than header
-            row = row[:len(header)]
-            markdown_lines.append("| " + " | ".join(row) + " |")
+        for row in rows[2:]:  # Skip auxiliary row and header row
+            # Extract only the columns that match original headers
+            row_data = [row[i] if i < len(row) else "" for i in column_indices]
+            markdown_lines.append("| " + " | ".join(row_data) + " |")
     
     return "\n".join(markdown_lines)
 
