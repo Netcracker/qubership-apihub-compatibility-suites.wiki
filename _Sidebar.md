@@ -54,22 +54,3 @@
   - [Interface Output Type of Root Type](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Interface-Output-Type-of-Root-Type)
 
 </details>
-</details>
-
-<details>
-<summary>Reworked OpenAPI 3.0</summary>
-
-  - [Basic principles of change counting](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/Basic-principles-of-change-counting)
-  - [General Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/General-Operation-Parameters)
-  - [Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/Operation-Parameters)
-  - [New Parameters. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/New-Parameters.-Schema)
-  - [Parameters. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/Parameters.-Examples)
-  - [Request](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/Request)
-  - [New RequestBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/New-RequestBody.-Schema)
-  - [RequestBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/RequestBody.-Examples)
-  - [Response](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/Response)
-  - [New ResponseBody. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/New-ResponseBody.-Schema)
-  - [ResponseBody. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/ResponseBody.-Examples)
-  - [New ResponseHeaders. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/OpenAPI_3.0/New-ResponseHeaders.-Schema)
-
-</details>
