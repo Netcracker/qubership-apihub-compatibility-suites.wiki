@@ -1,17 +1,3 @@
-# Schema Changes
-
-## Scope Definitions
-
-**Scope Request**: When a schema is used in contexts where the client sends JSON data to the server:
-- RequestBody schemas
-- Parameter schemas
-
-**Scope Response**: When a schema is used in contexts where the client receives JSON data from the server:
-- ResponseBody schemas
-- ResponseHeader schemas
-
-## Changes Table
-
 | Approved by Felipe | Path | ChangeID | Comment | Example | ExpectedResultScopeRequest | ExpectedResultScopeResponse | Source | Approved | Link |
 |----|------|----------|---------|---------|----------------------------|-----------------------------|--------|----------|------|
 | - [] | additionalProperties. value | add-additional-props-with-false-value |   | [before](https://github.com/Netcracker/qubership-apihub-compatibility-suites/blob/develop/bin/comparison-base-suite/openapi/parameters-schema/add-additional-props-with-false-value/before.yaml) [after](https://github.com/Netcracker/qubership-apihub-compatibility-suites/blob/develop/bin/comparison-base-suite/openapi/parameters-schema/add-additional-props-with-false-value/after.yaml) | [not supported] breaking | [Not Supported] |   |  | add-additional-props-with-false-value |
