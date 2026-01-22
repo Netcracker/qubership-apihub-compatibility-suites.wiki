@@ -13,4 +13,4 @@
 
 ## Changes Table
 
-![[OpenAPI_3.0/Schema-Changes]]
+
