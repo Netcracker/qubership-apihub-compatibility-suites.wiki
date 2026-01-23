@@ -22,7 +22,7 @@ TABLE_PLACEHOLDER = "{{TABLE_PLACEHOLDER}}"
 CONFIG_FILE = "__Script_config.json"
 
 
-def csv_to_markdown_table(csv_file_path):
+def csv_to_markdown_table(csv_file_path, table_format='max_width'):
     """
     Convert a CSV file to a Markdown table format.
     
@@ -35,6 +35,8 @@ def csv_to_markdown_table(csv_file_path):
     
     Args:
         csv_file_path: Path to the CSV file
+        table_format: 'max_width' for tables with column widths matching content,
+                     'compact' for minimal-width tables
         
     Returns:
         str: Markdown table as a string
@@ -99,17 +101,62 @@ def csv_to_markdown_table(csv_file_path):
         # Extract only the columns that match original headers
         header_to_use = [current_header[i] if i < len(current_header) else "" for i in column_indices]
         
-        # Create header row
-        markdown_lines.append("| " + " | ".join(header_to_use) + " |")
-        
-        # Create separator row (with proper spacing)
-        markdown_lines.append("| " + " | ".join(["----" for _ in header_to_use]) + " |")
-        
-        # Create data rows
+        # Collect all data rows
+        data_rows = []
         for row in rows[2:]:  # Skip auxiliary row and header row
-            # Extract only the columns that match original headers
             row_data = [row[i] if i < len(row) else "" for i in column_indices]
-            markdown_lines.append("| " + " | ".join(row_data) + " |")
+            data_rows.append(row_data)
+        
+        if table_format == 'max_width':
+            # Calculate the maximum width for each column
+            # Include header and all data rows
+            num_columns = len(header_to_use)
+            column_widths = [0] * num_columns
+            
+            # Check header widths
+            for i, header in enumerate(header_to_use):
+                column_widths[i] = max(column_widths[i], len(str(header)))
+            
+            # Check data row widths
+            for row_data in data_rows:
+                for i, cell in enumerate(row_data):
+                    if i < num_columns:
+                        column_widths[i] = max(column_widths[i], len(str(cell)))
+            
+            # Format header row with proper padding
+            header_cells = []
+            for i, header in enumerate(header_to_use):
+                width = column_widths[i]
+                header_cells.append(str(header).ljust(width))
+            markdown_lines.append("| " + " | ".join(header_cells) + " |")
+            
+            # Create separator row with dashes matching column widths
+            separator_cells = []
+            for width in column_widths:
+                separator_cells.append("-" * width)
+            markdown_lines.append("| " + " | ".join(separator_cells) + " |")
+            
+            # Create data rows with proper padding
+            for row_data in data_rows:
+                data_cells = []
+                for i, cell in enumerate(row_data):
+                    if i < num_columns:
+                        width = column_widths[i]
+                        data_cells.append(str(cell).ljust(width))
+                    else:
+                        data_cells.append("")
+                markdown_lines.append("| " + " | ".join(data_cells) + " |")
+        else:
+            # Compact format: minimal width
+            # Create header row
+            markdown_lines.append("| " + " | ".join(header_to_use) + " |")
+            
+            # Create separator row (compact)
+            markdown_lines.append("| " + " | ".join(["----" for _ in header_to_use]) + " |")
+            
+            # Create data rows
+            for row_data in data_rows:
+                markdown_lines.append("| " + " | ".join(row_data) + " |")
     
     return "\n".join(markdown_lines)
 
@@ -119,21 +166,28 @@ def load_config(script_dir):
     Load configuration from __Script_config.json file.
     
     Returns:
-        list: List of file names (without extension) to process, or ['all'] for all files
+        tuple: (files_to_process, table_format)
+            - files_to_process: List of file names (without extension) to process, or ['all'] for all files
+            - table_format: 'max_width' or 'compact' (default: 'max_width')
     """
     config_path = script_dir / CONFIG_FILE
     if not config_path.exists():
-        print(f"[WARNING] Config file {CONFIG_FILE} not found. Processing all files.")
-        return ['all']
+        print(f"[WARNING] Config file {CONFIG_FILE} not found. Processing all files with default format.")
+        return (['all'], 'max_width')
     
     try:
         with open(config_path, 'r', encoding='utf-8') as f:
             config = json.load(f)
         files_to_process = config.get('files_to_process', ['all'])
-        return files_to_process
+        table_format = config.get('table_format', 'max_width')
+        # Validate table_format
+        if table_format not in ['max_width', 'compact']:
+            print(f"[WARNING] Invalid table_format '{table_format}'. Using 'max_width'.")
+            table_format = 'max_width'
+        return (files_to_process, table_format)
     except Exception as e:
-        print(f"[WARNING] Error reading config file: {e}. Processing all files.")
-        return ['all']
+        print(f"[WARNING] Error reading config file: {e}. Processing all files with default format.")
+        return (['all'], 'max_width')
 
 
 def should_process_file(file_path, files_to_process):
@@ -163,7 +217,7 @@ def convert_all_csv_files():
     script_dir = Path(__file__).parent
     
     # Load configuration
-    files_to_process = load_config(script_dir)
+    files_to_process, table_format = load_config(script_dir)
     
     # Find all CSV files in the script directory
     csv_files = list(script_dir.glob("*.csv"))
@@ -189,7 +243,7 @@ def convert_all_csv_files():
         
         try:
             # Convert CSV to Markdown table
-            markdown_table = csv_to_markdown_table(csv_file)
+            markdown_table = csv_to_markdown_table(csv_file, table_format)
             
             if not markdown_table:
                 print(f"    [WARNING] No data found in {csv_file.name}")

@@ -88,10 +88,26 @@ The configuration file allows you to control which files are processed:
 }
 ```
 
+**Table Format Options:**
+```json
+{
+  "table_format": "max_width"
+}
+```
+or
+```json
+{
+  "table_format": "compact"
+}
+```
+
 **Important Notes:**
 - File names should be specified **without** the `.md` or `.csv` extension
 - File names are **case-sensitive** and must match exactly
 - Template files (ending with `_template.md`) are automatically excluded
+- **`table_format`**: Controls how Markdown tables are formatted when converting CSV to MD
+  - **`max_width`** (default): Tables with column widths matching content width (original format)
+  - **`compact`**: Minimal-width tables with compact formatting
 
 ## Usage in Cursor
 
@@ -157,6 +173,11 @@ python __Script_convert_csv_to_md.py
 - Converts CSV tables to Markdown format
 - Uses template files when available
 - Only includes columns specified in the original structure
+- Formats tables according to `table_format` setting in config (default: `max_width`)
+
+**Table Format Options:**
+- **`max_width`**: Column widths match content width (preserves original formatting)
+- **`compact`**: Minimal-width tables for more compact output
 
 **Example Output:**
 ```
@@ -233,6 +254,22 @@ When converting CSV back to Markdown, if a template file exists, it will be used
 - Ensure the CSV file maintains the auxiliary row structure
 - The first row should have two cells: label and original column names
 - The second row should contain the current headers
+
+## Table Formatting
+
+The script supports two table formatting modes controlled by the `table_format` setting in `__Script_config.json`:
+
+### Max Width Format (default)
+- Column widths are calculated based on the widest content in each column
+- Preserves the original formatting style with proper spacing
+- Better readability for tables with varying content lengths
+- Example: `| Column 1                               | Column 2 |`
+
+### Compact Format
+- Minimal column widths
+- More space-efficient
+- Better for tables with consistent content lengths
+- Example: `| Column 1 | Column 2 |`
 
 ## File Naming Convention
 

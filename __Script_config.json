@@ -14,6 +14,9 @@
       "  - Or specify individual file names (without extension) in the array",
       "  - File names are case-sensitive and should match exactly (without .md or .csv extension)",
       "",
+      "  - Set 'table_format' to 'max_width' for tables with column widths matching content (original format)",
+      "  - Or set 'table_format' to 'compact' for minimal-width tables",
+      "",
       "EXAMPLES:",
       "  To process all files:",
       "    \"files_to_process\": [\"all\"]",
@@ -21,9 +24,13 @@
       "  To process only specific files:",
       "    \"files_to_process\": [\"Schema-Changes\", \"General-Operation-Parameters\"]",
       "",
-      "  To process multiple files:",
-      "    \"files_to_process\": [\"Schema-Changes\", \"Operation-Parameters\", \"Request\"]"
+      "  To use compact table format:",
+      "    \"table_format\": \"compact\"",
+      "",
+      "  To use maximum width table format (default):",
+      "    \"table_format\": \"max_width\""
     ],
+    "table_format": "max_width",
     "files_to_process": [
       "General-Operation-Parameters",
       "Operation-Parameters",
