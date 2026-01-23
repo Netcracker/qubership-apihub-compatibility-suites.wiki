@@ -130,10 +130,10 @@ def csv_to_markdown_table(csv_file_path, table_format='max_width'):
                 header_cells.append(str(header).ljust(width))
             markdown_lines.append("| " + " | ".join(header_cells) + " |")
             
-            # Create separator row with dashes matching column widths
+            # Create separator row with dashes matching column widths + 2 extra dashes
             separator_cells = []
             for width in column_widths:
-                separator_cells.append("-" * width)
+                separator_cells.append("-" * (width + 2))
             markdown_lines.append("| " + " | ".join(separator_cells) + " |")
             
             # Create data rows with proper padding

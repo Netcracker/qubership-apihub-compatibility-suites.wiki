@@ -14,6 +14,7 @@
 
 ## Changes Table
 
+
 | Approved by Felipe | Path | ChangeID | Comment | Example | ExpectedResultScopeRequest | ExpectedResultScopeResponse | Source | Approved | Link |
 |----|------|----------|---------|---------|----------------------------|-----------------------------|--------|----------|------|
 | - [] | additionalProperties. value | add-additional-props-with-false-value |   | [before](https://github.com/Netcracker/qubership-apihub-compatibility-suites/blob/develop/bin/comparison-base-suite/openapi/parameters-schema/add-additional-props-with-false-value/before.yaml) [after](https://github.com/Netcracker/qubership-apihub-compatibility-suites/blob/develop/bin/comparison-base-suite/openapi/parameters-schema/add-additional-props-with-false-value/after.yaml) | [not supported] breaking | [Not Supported] |   |  | add-additional-props-with-false-value |

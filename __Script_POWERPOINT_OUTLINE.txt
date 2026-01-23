@@ -1,0 +1,333 @@
+================================================================================
+POWERPOINT PRESENTATION OUTLINE
+CSV/Markdown Conversion Scripts
+================================================================================
+
+SLIDE 1: TITLE SLIDE
+--------------------------------------------------------------------------------
+Title: CSV/Markdown Conversion Scripts
+Subtitle: Automated Workflow for Document Management
+Author: Felipe Rocha Tanabe
+Email: felipe.tanabe@netcracker.com
+Date: 2026-01-22
+
+SLIDE 2: PROBLEM STATEMENT
+--------------------------------------------------------------------------------
+Title: The Challenge
+
+Bullet Points:
+• We have Markdown documentation with complex tables
+• Need to edit tables in spreadsheet tools (Excel, Google Sheets)
+• Must preserve document structure (headers, text, formatting)
+• Need to ensure round-trip conversion accuracy
+
+SLIDE 3: SOLUTION OVERVIEW
+--------------------------------------------------------------------------------
+Title: Our Solution
+
+Features:
+• Bidirectional Conversion: MD ↔ CSV
+• Template System: Preserves content beyond tables
+• Column Filtering: Maintains original structure
+• Configuration-Based: Select which files to process
+
+SLIDE 4: KEY FEATURES
+--------------------------------------------------------------------------------
+Title: Key Features
+
+1. Template Support
+   - Automatically creates templates for files with content beyond tables
+   - Preserves headers, descriptions, and formatting
+
+2. Column Structure Preservation
+   - CSV files include metadata row with original column names
+   - Filters out columns added during CSV editing
+
+3. Empty Column Handling
+   - Correctly preserves empty columns in tables
+   - Maintains table alignment
+
+4. Configuration Management
+   - JSON-based configuration file
+   - Easy to customize which files are processed
+   - Table format options (max_width or compact)
+
+SLIDE 5: HOW IT WORKS - PART 1
+--------------------------------------------------------------------------------
+Title: Conversion Process: MD → CSV
+
+Step 1: Extract table from Markdown file
+- Identifies table boundaries
+- Preserves all columns, including empty ones
+
+Step 2: Create CSV with metadata
+- First row: Label + original column names
+- Second row: Current headers
+- Remaining rows: Data
+
+Step 3: Generate template (if needed)
+- For files with content beyond table
+- Replaces table with placeholder
+
+SLIDE 6: HOW IT WORKS - PART 2
+--------------------------------------------------------------------------------
+Title: Conversion Process: CSV → MD
+
+Step 1: Read CSV metadata
+- Extracts original column names from first row
+- Identifies which columns to include
+
+Step 2: Filter columns
+- Only includes columns from original structure
+- Ignores any columns added during CSV editing
+
+Step 3: Generate Markdown
+- Uses template if available
+- Inserts table at placeholder location
+- Preserves all original formatting
+
+SLIDE 7: CSV FILE STRUCTURE
+--------------------------------------------------------------------------------
+Title: Understanding the CSV Format
+
+Structure:
+Row 1: [Label, "Original,Column,Names,Comma,Separated"]
+Row 2: [Header1, Header2, Header3, ...]
+Row 3: [Data1, Data2, Data3, ...]
+
+Key Points:
+• First row is metadata (not data)
+• Second row contains actual headers
+• Original column names preserved in metadata
+• This enables column filtering on conversion back
+
+SLIDE 8: TEMPLATE SYSTEM
+--------------------------------------------------------------------------------
+Title: Template Files
+
+When Created:
+• Files with content before table (headers, descriptions)
+• Files with content after table (notes, references)
+
+Template Format:
+# Document Title
+
+## Introduction
+Some text here...
+
+{{TABLE_PLACEHOLDER}}
+
+## Conclusion
+More text here...
+
+SLIDE 9: CONFIGURATION
+--------------------------------------------------------------------------------
+Title: Configuration File
+
+File: __Script_config.json
+
+Option 1: Process All Files
+{
+  "files_to_process": ["all"],
+  "table_format": "max_width"
+}
+
+Option 2: Process Specific Files
+{
+  "files_to_process": [
+    "Schema-Changes",
+    "General-Operation-Parameters"
+  ],
+  "table_format": "compact"
+}
+
+Table Format Options:
+• max_width (default): Column widths match content width
+• compact: Minimal-width tables
+
+SLIDE 10: LIVE DEMONSTRATION
+--------------------------------------------------------------------------------
+Title: Live Demo
+
+Content:
+• Running the conversion scripts
+• Showing the conversion process
+• Verifying round-trip accuracy
+
+[RUN CONVERSION SCRIPTS HERE]
+
+SLIDE 11: DEMO RESULTS
+--------------------------------------------------------------------------------
+Title: Verification Results
+
+Results:
+✓ Original file converted to CSV
+✓ CSV structure verified
+✓ Template file created
+✓ CSV converted back to MD
+✓ FILES ARE IDENTICAL
+
+SLIDE 12: USE CASES
+--------------------------------------------------------------------------------
+Title: When to Use This Tool
+
+1. Bulk Data Editing
+   - Edit multiple rows in Excel
+   - Apply formulas and calculations
+   - Convert back to Markdown
+
+2. Data Analysis
+   - Export to CSV for analysis
+   - Use Excel/Google Sheets tools
+   - Import results back
+
+3. Collaborative Editing
+   - Team members edit CSV files
+   - Merge changes easily
+   - Convert back to documentation
+
+4. Data Migration
+   - Convert between formats
+   - Maintain structure integrity
+   - Preserve all metadata
+
+SLIDE 13: BENEFITS
+--------------------------------------------------------------------------------
+Title: Key Benefits
+
+Time Savings
+• Faster bulk editing
+• Faster data manipulation
+• Automated conversion
+
+Accuracy
+• No manual copy-paste errors
+• Preserved structure
+• Verified round-trip conversion
+
+Flexibility
+• Use preferred tools (Excel, etc.)
+• Maintain Markdown format
+• Best of both worlds
+
+Reliability
+• Automated process
+• Consistent results
+• Error handling built-in
+
+SLIDE 14: TECHNICAL DETAILS
+--------------------------------------------------------------------------------
+Title: Technical Implementation
+
+Language: Python 3
+Dependencies: Standard library only
+
+Files:
+• __Script_convert_md_to_csv.py
+• __Script_convert_csv_to_md.py
+• __Script_config.json
+• __Script_README.md
+
+Features:
+• Handles empty columns
+• Preserves special characters
+• UTF-8 encoding support
+• Error handling and logging
+
+SLIDE 15: HOW TO USE
+--------------------------------------------------------------------------------
+Title: Getting Started
+
+Method 1: Right-Click in Cursor
+1. Right-click script file
+2. Select "Run Python File in Terminal"
+
+Method 2: Terminal
+python __Script_convert_md_to_csv.py
+python __Script_convert_csv_to_md.py
+
+Method 3: Command Palette
+1. Press Ctrl+Shift+P (or Cmd+Shift+P on Mac)
+2. Type "Python: Run Python File in Terminal"
+3. Select the script file when prompted
+
+SLIDE 16: BEST PRACTICES
+--------------------------------------------------------------------------------
+Title: Best Practices
+
+1. Backup First
+   - Scripts create backups automatically
+   - Always verify before committing
+
+2. Use Configuration
+   - Specify files to process
+   - Avoid processing unnecessary files
+
+3. Review CSV Structure
+   - Understand the metadata row
+   - Don't modify the first row
+
+4. Test Round-Trip
+   - Verify conversion works
+   - Check file integrity
+
+SLIDE 17: TROUBLESHOOTING
+--------------------------------------------------------------------------------
+Title: Common Issues & Solutions
+
+Issue: Script not found
+Solution: Ensure you're in the project root directory
+
+Issue: Config file not found
+Solution: Script processes all files by default (creates config if needed)
+
+Issue: No tables found
+Solution: Check Markdown file has properly formatted tables
+
+Issue: Column mismatch
+Solution: Ensure CSV maintains the auxiliary row structure
+
+SLIDE 18: FUTURE ENHANCEMENTS
+--------------------------------------------------------------------------------
+Title: Potential Improvements
+
+• Batch Processing: Process multiple directories
+• Validation: Schema validation for CSV files
+• Diff View: Show differences between versions
+• Integration: Git hooks for automatic conversion
+• UI: Graphical interface for non-technical users
+
+SLIDE 19: Q&A
+--------------------------------------------------------------------------------
+Title: Questions & Answers
+
+• Open floor for questions
+• Discussion time
+• Feedback welcome
+
+SLIDE 20: CONTACT & RESOURCES
+--------------------------------------------------------------------------------
+Title: Resources
+
+Documentation:
+• __Script_README.md - Complete documentation
+
+Contact:
+• Felipe Rocha Tanabe
+• felipe.tanabe@netcracker.com
+
+Files Location:
+• All scripts in project root
+• Prefixed with __Script_ for easy identification
+
+SLIDE 21: THANK YOU
+--------------------------------------------------------------------------------
+Title: Thank You!
+
+• Questions?
+• Feedback welcome
+• Ready to use!
+
+================================================================================
+END OF PRESENTATION OUTLINE
+================================================================================
