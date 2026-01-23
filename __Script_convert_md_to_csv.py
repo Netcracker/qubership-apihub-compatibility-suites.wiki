@@ -4,14 +4,22 @@ Convert all Markdown table files in the current directory to CSV format.
 Each .md file will be converted to a .csv file with the same name.
 If the MD file contains content beyond just the table, a template file
 will be created with the table replaced by a placeholder.
+
+Author: Felipe Rocha Tanabe
+Email: felipe.tanabe@netcracker.com
+
+AI Assistant: Cursor AI (Claude Sonnet 4.5)
+Development Date: 2026-01-22
 """
 
 import csv
+import json
 import re
 from pathlib import Path
 
 # Placeholder to replace tables in templates
 TABLE_PLACEHOLDER = "{{TABLE_PLACEHOLDER}}"
+CONFIG_FILE = "__Script_config.json"
 
 
 def find_table_bounds(lines):
@@ -122,12 +130,56 @@ def create_template(md_lines, start_line, end_line):
     return "".join(template_lines)
 
 
+def load_config(script_dir):
+    """
+    Load configuration from __Script_config.json file.
+    
+    Returns:
+        list: List of file names (without extension) to process, or ['all'] for all files
+    """
+    config_path = script_dir / CONFIG_FILE
+    if not config_path.exists():
+        print(f"[WARNING] Config file {CONFIG_FILE} not found. Processing all files.")
+        return ['all']
+    
+    try:
+        with open(config_path, 'r', encoding='utf-8') as f:
+            config = json.load(f)
+        files_to_process = config.get('files_to_process', ['all'])
+        return files_to_process
+    except Exception as e:
+        print(f"[WARNING] Error reading config file: {e}. Processing all files.")
+        return ['all']
+
+
+def should_process_file(file_path, files_to_process):
+    """
+    Check if a file should be processed based on configuration.
+    
+    Args:
+        file_path: Path to the file
+        files_to_process: List of file names to process or ['all']
+        
+    Returns:
+        bool: True if file should be processed
+    """
+    if 'all' in files_to_process:
+        return True
+    
+    file_name_without_ext = file_path.stem
+    return file_name_without_ext in files_to_process
+
+
 def convert_all_md_files():
     """
     Find all Markdown files in the current directory and convert them to CSV.
+    Files are filtered based on __Script_config.json configuration.
     """
     # Get the directory where this script is located
     script_dir = Path(__file__).parent
+    
+    # Load configuration
+    files_to_process = load_config(script_dir)
     
     # Find all .md files in the script directory
     md_files = list(script_dir.glob("*.md"))
@@ -135,8 +187,11 @@ def convert_all_md_files():
     # Exclude template files
     md_files = [f for f in md_files if not f.name.endswith("_template.md")]
     
+    # Filter files based on configuration
+    md_files = [f for f in md_files if should_process_file(f, files_to_process)]
+    
     if not md_files:
-        print(f"No Markdown files found in {script_dir}")
+        print(f"No Markdown files found to process in {script_dir}")
         return
     
     print(f"Found {len(md_files)} Markdown file(s) to convert:")
@@ -167,10 +222,15 @@ def convert_all_md_files():
             header = rows[0]
             data_rows = rows[1:]
             
-            # Create auxiliary line with original headers (comma-separated in a single cell)
+            # Create auxiliary line with two cells:
+            # - First cell: Label explaining what the second cell contains
+            # - Second cell: Original headers (comma-separated)
             # This serves as a snapshot of the original column structure
             original_headers = ",".join(header)
-            auxiliary_row = [original_headers]
+            auxiliary_row = [
+                "Column names to be included in the MD Table (comma-separated)",
+                original_headers
+            ]
             
             # Generate output filename (same name, .csv extension)
             csv_file = md_file.with_suffix('.csv')
@@ -178,7 +238,7 @@ def convert_all_md_files():
             # Write to CSV file
             with open(csv_file, 'w', encoding='utf-8', newline='') as f:
                 writer = csv.writer(f)
-                # Write auxiliary row (first line with original headers)
+                # Write auxiliary row (first line with label and original headers)
                 writer.writerow(auxiliary_row)
                 # Write header row (second line)
                 writer.writerow(header)

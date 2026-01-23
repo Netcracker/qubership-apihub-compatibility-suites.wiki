@@ -4,14 +4,22 @@ Convert all CSV files in the current directory to Markdown table format.
 Each CSV file will be converted to a .md file with the same name.
 If a template file exists (with _template suffix), it will be used as base
 and the table will be inserted at the placeholder location.
+
+Author: Felipe Rocha Tanabe
+Email: felipe.tanabe@netcracker.com
+
+AI Assistant: Cursor AI (Claude Sonnet 4.5)
+Development Date: 2026-01-22
 """
 
 import csv
 import io
+import json
 from pathlib import Path
 
 # Placeholder that was used in templates
 TABLE_PLACEHOLDER = "{{TABLE_PLACEHOLDER}}"
+CONFIG_FILE = "__Script_config.json"
 
 
 def csv_to_markdown_table(csv_file_path):
@@ -41,19 +49,26 @@ def csv_to_markdown_table(csv_file_path):
         if not rows or len(rows) < 2:
             return ""
         
-        # First row contains the original headers (comma-separated in a single cell)
-        # The CSV reader reads it as a single cell, so we need to parse it
-        if len(rows[0]) == 1:
-            # Single cell with comma-separated headers
-            original_headers_str = rows[0][0]
+        # First row contains two cells:
+        # - First cell: Label "Column names to be included in the MD Table (comma-separated)"
+        # - Second cell: Original headers (comma-separated)
+        if len(rows[0]) >= 2:
+            # Second cell contains the original headers
+            original_headers_str = rows[0][1]
             # Split by comma, preserving empty strings (for empty columns)
             # Use csv.reader on the string to handle proper CSV parsing
             header_reader = csv.reader(io.StringIO(original_headers_str))
             original_headers = list(next(header_reader))
             original_headers = [h.strip() for h in original_headers]
+        elif len(rows[0]) == 1:
+            # Fallback: single cell with comma-separated headers (old format)
+            original_headers_str = rows[0][0]
+            header_reader = csv.reader(io.StringIO(original_headers_str))
+            original_headers = list(next(header_reader))
+            original_headers = [h.strip() for h in original_headers]
         else:
-            # Already split (shouldn't happen, but handle it)
-            original_headers = [h.strip() for h in rows[0]]
+            # No headers found
+            original_headers = []
         
         # Second row is the current header
         current_header = rows[1]
@@ -99,18 +114,65 @@ def csv_to_markdown_table(csv_file_path):
     return "\n".join(markdown_lines)
 
 
+def load_config(script_dir):
+    """
+    Load configuration from __Script_config.json file.
+    
+    Returns:
+        list: List of file names (without extension) to process, or ['all'] for all files
+    """
+    config_path = script_dir / CONFIG_FILE
+    if not config_path.exists():
+        print(f"[WARNING] Config file {CONFIG_FILE} not found. Processing all files.")
+        return ['all']
+    
+    try:
+        with open(config_path, 'r', encoding='utf-8') as f:
+            config = json.load(f)
+        files_to_process = config.get('files_to_process', ['all'])
+        return files_to_process
+    except Exception as e:
+        print(f"[WARNING] Error reading config file: {e}. Processing all files.")
+        return ['all']
+
+
+def should_process_file(file_path, files_to_process):
+    """
+    Check if a file should be processed based on configuration.
+    
+    Args:
+        file_path: Path to the file
+        files_to_process: List of file names to process or ['all']
+        
+    Returns:
+        bool: True if file should be processed
+    """
+    if 'all' in files_to_process:
+        return True
+    
+    file_name_without_ext = file_path.stem
+    return file_name_without_ext in files_to_process
+
+
 def convert_all_csv_files():
     """
     Find all CSV files in the current directory and convert them to Markdown.
+    Files are filtered based on __Script_config.json configuration.
     """
     # Get the directory where this script is located
     script_dir = Path(__file__).parent
     
+    # Load configuration
+    files_to_process = load_config(script_dir)
+    
     # Find all CSV files in the script directory
     csv_files = list(script_dir.glob("*.csv"))
     
+    # Filter files based on configuration
+    csv_files = [f for f in csv_files if should_process_file(f, files_to_process)]
+    
     if not csv_files:
-        print(f"No CSV files found in {script_dir}")
+        print(f"No CSV files found to process in {script_dir}")
         return
     
     print(f"Found {len(csv_files)} CSV file(s) to convert:")
