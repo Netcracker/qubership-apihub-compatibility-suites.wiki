@@ -20,6 +20,7 @@ from pathlib import Path
 # Placeholder that was used in templates
 TABLE_PLACEHOLDER = "{{TABLE_PLACEHOLDER}}"
 CONFIG_FILE = "__Script_config.json"
+TEMP_FOLDER = "__script_temp"
 
 
 def csv_to_markdown_table(csv_file_path, table_format='max_width'):
@@ -219,14 +220,18 @@ def convert_all_csv_files():
     # Load configuration
     files_to_process, table_format = load_config(script_dir)
     
-    # Find all CSV files in the script directory
-    csv_files = list(script_dir.glob("*.csv"))
+    # Use temp folder for CSV and template files (create if not exists)
+    temp_dir = script_dir / TEMP_FOLDER
+    temp_dir.mkdir(exist_ok=True)
+    
+    # Find all CSV files in the temp folder
+    csv_files = list(temp_dir.glob("*.csv"))
     
     # Filter files based on configuration
     csv_files = [f for f in csv_files if should_process_file(f, files_to_process)]
     
     if not csv_files:
-        print(f"No CSV files found to process in {script_dir}")
+        print(f"No CSV files found to process in {temp_dir}")
         return
     
     print(f"Found {len(csv_files)} CSV file(s) to convert:")
@@ -234,11 +239,11 @@ def convert_all_csv_files():
     for csv_file in csv_files:
         print(f"  - {csv_file.name}")
         
-        # Generate output filename (same name, .md extension)
-        md_file = csv_file.with_suffix('.md')
+        # Output .md file stays in script directory (wiki root)
+        md_file = script_dir / f"{csv_file.stem}.md"
         
-        # Check if template exists
-        template_file = csv_file.parent / f"{csv_file.stem}_template.md"
+        # Check if template exists in temp folder
+        template_file = temp_dir / f"{csv_file.stem}_template.md"
         template_exists = template_file.exists()
         
         try:
@@ -266,8 +271,8 @@ def convert_all_csv_files():
                 # No template, just use the table and add a blank line after it
                 final_content = markdown_table + "\n"
             
-            # Write to .md file
-            with open(md_file, 'w', encoding='utf-8') as f:
+            # Write to .md file (newline='\n' so we always use LF, avoiding CRLF diff noise on Windows)
+            with open(md_file, 'w', encoding='utf-8', newline='\n') as f:
                 f.write(final_content)
             
             print(f"    [OK] Converted to {md_file.name}")

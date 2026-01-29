@@ -20,6 +20,7 @@ from pathlib import Path
 # Placeholder to replace tables in templates
 TABLE_PLACEHOLDER = "{{TABLE_PLACEHOLDER}}"
 CONFIG_FILE = "__Script_config.json"
+TEMP_FOLDER = "__script_temp"
 
 
 def find_table_bounds(lines):
@@ -181,6 +182,10 @@ def convert_all_md_files():
     # Load configuration
     files_to_process = load_config(script_dir)
     
+    # Create temp folder for CSV and template output (create if not exists)
+    temp_dir = script_dir / TEMP_FOLDER
+    temp_dir.mkdir(exist_ok=True)
+    
     # Find all .md files in the script directory
     md_files = list(script_dir.glob("*.md"))
     
@@ -232,8 +237,8 @@ def convert_all_md_files():
                 original_headers
             ]
             
-            # Generate output filename (same name, .csv extension)
-            csv_file = md_file.with_suffix('.csv')
+            # Generate output filename in temp folder (same name, .csv extension)
+            csv_file = temp_dir / f"{md_file.stem}.csv"
             
             # Write to CSV file
             with open(csv_file, 'w', encoding='utf-8', newline='') as f:
@@ -252,8 +257,8 @@ def convert_all_md_files():
             has_content_after = end_line < len(md_lines)
             
             if has_content_before or has_content_after:
-                # Create template file
-                template_file = md_file.parent / f"{md_file.stem}_template.md"
+                # Create template file in temp folder
+                template_file = temp_dir / f"{md_file.stem}_template.md"
                 template_content = create_template(md_lines, start_line, end_line)
                 
                 with open(template_file, 'w', encoding='utf-8') as f:

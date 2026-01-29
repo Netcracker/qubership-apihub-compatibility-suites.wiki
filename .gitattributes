@@ -1,0 +1,2 @@
+# Normalize line endings to LF so diffs are not full of CRLF vs LF changes
+* text=auto eol=lf
