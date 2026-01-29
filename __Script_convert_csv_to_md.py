@@ -263,8 +263,8 @@ def convert_all_csv_files():
                     final_content = template_content.rstrip() + "\n\n" + markdown_table
                     print(f"    [WARNING] Placeholder not found in template, appending table")
             else:
-                # No template, just use the table
-                final_content = markdown_table
+                # No template, just use the table and add a blank line after it
+                final_content = markdown_table + "\n"
             
             # Write to .md file
             with open(md_file, 'w', encoding='utf-8') as f:
