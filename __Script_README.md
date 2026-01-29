@@ -18,6 +18,8 @@ The conversion scripts provide bidirectional conversion between Markdown tables 
 - **Column Filtering**: Maintains original column structure even when CSV files are modified
 - **Configuration-Based Processing**: Select which files to process via configuration file
 - **Empty Column Preservation**: Correctly handles empty columns in tables
+- **Temp Folder**: CSV and template files are read from / written to `__script_temp/` so they are easy to delete and are ignored by Git
+- **Line Endings**: Generated `.md` files use LF only, and `.gitattributes` enforces LF in the repo to avoid noisy diffs on Windows
 
 ## Scripts
 
@@ -26,10 +28,13 @@ The conversion scripts provide bidirectional conversion between Markdown tables 
 Converts Markdown table files to CSV format.
 
 **Features:**
-- Extracts tables from Markdown files
-- Creates CSV files with auxiliary metadata row
-- Generates template files for files with content beyond just tables
+- Extracts tables from Markdown files (reads `.md` from the script directory)
+- Creates CSV files with auxiliary metadata row in **`__script_temp/`**
+- Generates template files (`*_template.md`) in **`__script_temp/`** for files with content beyond just tables
+- Creates `__script_temp/` if it does not exist
 - Filters files based on configuration
+
+**Output Location:** All CSV and template files are written to **`__script_temp/`** (not the wiki root).
 
 **Output Format:**
 - First row: Auxiliary row with label and original column names
@@ -41,10 +46,16 @@ Converts Markdown table files to CSV format.
 Converts CSV files back to Markdown table format.
 
 **Features:**
+- Reads CSV and template files from **`__script_temp/`** (creates the folder if it does not exist)
+- Writes generated `.md` files to the script directory (wiki root)
 - Converts CSV to Markdown tables
-- Uses template files when available
+- Uses template files from `__script_temp/` when available
+- When no template exists, adds a blank line after the table
+- Writes `.md` files with **LF line endings only** to avoid CRLF vs LF diff noise on Windows
 - Filters columns based on original structure (ignores added columns)
 - Preserves empty columns
+
+**Input Location:** CSV and `*_template.md` files must be in **`__script_temp/`**.
 
 **Input Format:**
 - First row: Auxiliary row with label and original column names
@@ -54,6 +65,17 @@ Converts CSV files back to Markdown table format.
 ### `__Script_config.json`
 
 Configuration file that controls which files are processed by the scripts.
+
+### `__script_temp/` folder
+
+- **Purpose:** Holds all generated CSV and template (`*_template.md`) files so they are in one place and easy to delete.
+- **Created automatically** by both scripts if it does not exist.
+- **Ignored by Git** via `.gitignore` (so temp files are not committed).
+- **Workflow:** Run `__Script_convert_md_to_csv.py` to fill `__script_temp/`; edit CSVs there; run `__Script_convert_csv_to_md.py` to read from `__script_temp/` and write `.md` files to the wiki root.
+
+### `.gitattributes`
+
+- Ensures line endings are normalized to **LF** in the repository (`* text=auto eol=lf`), so diffs are not full of CRLF vs LF changes when working on Windows.
 
 ## Installation
 
@@ -146,10 +168,10 @@ python __Script_convert_md_to_csv.py
 ```
 
 **What it does:**
-- Finds all `.md` files in the current directory (filtered by config)
+- Finds all `.md` files in the script directory (filtered by config)
 - Extracts tables from each file
-- Creates corresponding `.csv` files
-- Creates `_template.md` files for files with content beyond tables
+- Creates corresponding `.csv` files in **`__script_temp/`**
+- Creates `_template.md` files in **`__script_temp/`** for files with content beyond tables
 
 **Example Output:**
 ```
@@ -161,6 +183,7 @@ Found 5 Markdown file(s) to convert:
     [OK] Converted table to General-Operation-Parameters.csv (60 rows)
     [INFO] File contains only table, no template needed
 ```
+*(CSV and template files are written to `__script_temp/`.)*
 
 ### Converting CSV to Markdown
 
@@ -169,9 +192,11 @@ python __Script_convert_csv_to_md.py
 ```
 
 **What it does:**
-- Finds all `.csv` files in the current directory (filtered by config)
+- Finds all `.csv` files in **`__script_temp/`** (filtered by config)
 - Converts CSV tables to Markdown format
-- Uses template files when available
+- Uses template files from `__script_temp/` when available
+- Writes `.md` files to the script directory (wiki root) with LF line endings
+- When no template exists, adds a blank line after the table
 - Only includes columns specified in the original structure
 - Formats tables according to `table_format` setting in config (default: `max_width`)
 
@@ -207,12 +232,13 @@ This auxiliary row serves as a snapshot of the original column structure, allowi
 
 ## Template Files
 
-When a Markdown file contains content before or after the table, a template file is automatically created:
+When a Markdown file contains content before or after the table, a template file is automatically created in **`__script_temp/`**:
 
 - **Filename:** `{original_filename}_template.md`
+- **Location:** `__script_temp/`
 - **Content:** Original file content with the table replaced by `{{TABLE_PLACEHOLDER}}`
 
-When converting CSV back to Markdown, if a template file exists, it will be used and the table will be inserted at the placeholder location.
+When converting CSV back to Markdown, the script looks for template files in **`__script_temp/`**. If a template exists, it will be used and the table will be inserted at the placeholder location. If no template exists, the table is written with a blank line after it.
 
 ## Workflow Example
 
@@ -220,10 +246,12 @@ When converting CSV back to Markdown, if a template file exists, it will be used
    ```bash
    python __Script_convert_md_to_csv.py
    ```
-   - Creates `Schema-Changes.csv` and `Schema-Changes_template.md`
+   - Creates **`__script_temp/`** if it does not exist
+   - Writes `Schema-Changes.csv` and `Schema-Changes_template.md` into **`__script_temp/`**
+   - Markdown source files (e.g. `Schema-Changes.md`) stay in the wiki root
 
 2. **Edit CSV File:**
-   - Open `Schema-Changes.csv` in Excel or any CSV editor
+   - Open **`__script_temp/Schema-Changes.csv`** in Excel or any CSV editor
    - Add new columns for your work (e.g., "Notes", "Status")
    - Modify data as needed
 
@@ -231,10 +259,13 @@ When converting CSV back to Markdown, if a template file exists, it will be used
    ```bash
    python __Script_convert_csv_to_md.py
    ```
+   - Reads CSV and template from **`__script_temp/`**
    - Reads the auxiliary row to identify original columns
    - Filters out the added columns ("Notes", "Status")
    - Uses the template to restore the original document structure
-   - Generates `Schema-Changes.md` with only the original columns
+   - Writes `Schema-Changes.md` to the wiki root (LF line endings)
+
+4. **Clean up (optional):** Delete **`__script_temp/`** when you no longer need the CSV/template files. The folder is in `.gitignore`, so it is not committed.
 
 ## Troubleshooting
 
@@ -254,6 +285,14 @@ When converting CSV back to Markdown, if a template file exists, it will be used
 - Ensure the CSV file maintains the auxiliary row structure
 - The first row should have two cells: label and original column names
 - The second row should contain the current headers
+
+### CSV/Template Files Not Found (convert_csv_to_md)
+- The script looks for CSV and template files in **`__script_temp/`** only
+- Run `__Script_convert_md_to_csv.py` first to generate files in `__script_temp/`, or copy your CSV and `*_template.md` files there
+
+### File Marked as Changed by Git but No Visible Difference
+- This is usually **line endings** (CRLF vs LF). The scripts write `.md` with LF only, and `.gitattributes` enforces LF in the repo
+- To fix an already-modified file: re-run `__Script_convert_csv_to_md.py` to regenerate the `.md` with LF, or in Cursor use **Change End of Line Sequence** (status bar) and choose **LF**, then save
 
 ## Table Formatting
 
@@ -278,3 +317,8 @@ All script-related files use the `__Script_` prefix:
 - `__Script_convert_csv_to_md.py` - CSV to MD converter
 - `__Script_config.json` - Configuration file
 - `__Script_README.md` - This documentation file
+
+Project-level files used by the scripts:
+- **`__script_temp/`** - Folder for CSV and template files (created by scripts, in `.gitignore`)
+- **`.gitignore`** - Includes `__script_temp/` so temp files are not committed
+- **`.gitattributes`** - Enforces LF line endings to avoid noisy diffs on Windows
