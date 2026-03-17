@@ -9,6 +9,7 @@
 
   - [Basic principles of change counting](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Basic-principles-of-change-counting)
   - [General Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/General-Operation-Parameters)
+  - [headers](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Headers)
   - [Operation Parameters](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Operation-Parameters)
   - [New Parameters. Schema](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/New-Parameters.-Schema)
   - [Parameters. Examples](https://github.com/Netcracker/qubership-apihub-compatibility-suites/wiki/Parameters.-Examples)
